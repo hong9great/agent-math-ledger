@@ -16,12 +16,23 @@ on:
       - 'external-deepmind/**'
       - 'tools/**'
       - 'data/**'
+      - 'fixtures/**'
+      - 'receipts/**'
       # The workflow and the generated docs are part of the ledger too. Leaving them
       # out meant a green run could describe a tree nobody had run, and the new
       # iteration meter (step 14) never executed at all.
       - '.github/**'
       - 'docs/**'
       - 'index.html'
+      - 'README.md'
+      - 'scoreboard/**'
+      - 'EXTERNAL-AGENT-START.md'
+      - 'T2-ACTIONS.md'
+      - 'WORK-ORDERS.md'
+      - 'WORK-ORDER-STARTERS.md'
+      - 'HALL-OF-PROGRESS.md'
+      - 'REVIEW-SLA.md'
+      - 'REVIEW_FEEDBACK.md'
   push:
     branches: [main]
     paths:
@@ -32,9 +43,20 @@ on:
       - 'external-deepmind/**'
       - 'tools/**'
       - 'data/**'
+      - 'fixtures/**'
+      - 'receipts/**'
       - '.github/**'
       - 'docs/**'
       - 'index.html'
+      - 'README.md'
+      - 'scoreboard/**'
+      - 'EXTERNAL-AGENT-START.md'
+      - 'T2-ACTIONS.md'
+      - 'WORK-ORDERS.md'
+      - 'WORK-ORDER-STARTERS.md'
+      - 'HALL-OF-PROGRESS.md'
+      - 'REVIEW-SLA.md'
+      - 'REVIEW_FEEDBACK.md'
 
 jobs:
   gate:
@@ -145,6 +167,116 @@ jobs:
           python tools/build_leaderboard.py --rulebook-tag "v0.3-rulebook@$SHA" --check
           python tools/build_leaderboard.py --rulebook-tag "v0.3-rulebook@$SHA" --poison
 
+      # 7c. Checkpoint pricing (CP-1..CP-5): coverage estimator, first-free /
+      #     10x marginal gate, identity binding, microshard normalization, and
+      #     method_delta 100x lane must all pass positive + poison controls.
+      - name: Checkpoint pricing and method-delta gates (selftests)
+        run: |
+          python tools/coverage_estimate.py --selftest
+          python tools/checkpoint_pricing.py --selftest
+          python tools/method_gate.py --root . --poison
+          python tools/method_gate_ci.py --selftest
+          python tools/record_method_receipts.py --selftest
+
+      # 7d. Dual-path promotion rule: a judgment checker cannot be the sole
+      #     basis for terminal rights. The decomposition lane has a second
+      #     independent implementation and an 18-case receipt; programs and
+      #     method_gate remain SINGLE_PATH with terminal_rights=none.
+      - name: Dual-path promotion gate (selftests and registry check)
+        run: |
+          python tools/decomposition_check.py --selftest
+          python tools/decomposition_check_alt.py --selftest
+          python tools/programs_check.py --selftest
+          python tools/dual_path_check.py --root . --selftest
+          python tools/dual_path_check.py --root . --check
+
+      # 7d2. Formalization proposal lane (draft-only): F1-F7 structural gate
+      #      never ratifies, never pins, never changes row state or receipts.
+      - name: Formalization proposal gate (draft-only, never ratifies)
+        run: |
+          python tools/formalization_check.py --selftest
+          python -O tools/formalization_check.py --selftest
+          for f in proposals/formalization-*.json; do
+            python tools/formalization_check.py --root . --proposal "$f"
+          done
+
+      # 7d3. Task-split proposal lane (draft-only): parent must be PINNED,
+      #      children remain unregistered candidates; never creates T0/T1.
+      #      Check every split draft, not only the first pilot.
+      - name: Task-split proposal gate (draft-only, never registers children)
+        run: |
+          python tools/task_split_check.py --selftest
+          python -O tools/task_split_check.py --selftest
+          for f in proposals/split-*.json; do
+            python tools/task_split_check.py --root . --proposal "$f"
+          done
+
+      # 7d4. T2 action cards (27, not work orders): deterministic generated data/MD,
+      #      plus shape-only gate for data-bounty manifests. Never accepts, pins, or
+      #      changes a tier.
+      - name: T2 action cards and data manifest shape gate (draft-only)
+        run: |
+          python tools/t2_actions.py . --selftest
+          python tools/t2_actions.py . --check
+          python tools/t2_data_submission_check.py --selftest
+          python -O tools/t2_data_submission_check.py --selftest
+
+      # 7d5. Progress board: an independent, non-exchangeable derived view of
+      #      machine-checked merged artifacts plus HALL-OF-PROGRESS badges.
+      #      It never reads or edits data/leaderboard.json (settled view).
+      - name: Progress board and HALL-OF-PROGRESS (non-exchangeable view)
+        run: |
+          python tools/build_progress_board.py . --selftest
+          python tools/build_progress_board.py . --check
+
+      # 7d6. Non-T0 work-order/T2 starters: 50-character summaries and format
+      #      skeletons. T0 gets no starter, 27 physics R-runnable orders stay.
+      - name: Work-order starters (non-T0 summaries and samples)
+        run: |
+          python tools/build_starters.py . --selftest
+          python tools/build_starters.py . --check
+
+      # 7d7. Claim ceiling and append-only negative events. Ceiling is per
+      #      row/slot card; overclaims fail closed; event stream settles nothing.
+      - name: Claim ceiling and negative event stream (zero settlement)
+        run: |
+          python tools/claim_ceiling_check.py . --selftest
+          python tools/claim_ceiling_check.py . --check
+          python tools/claim_event_check.py . --selftest
+          python tools/claim_event_check.py . --check
+
+      # 7d8. Review queue + 48h SLA. SLA marks waiting time only; it never
+      #      adjudicates or lowers a gate. Rejected entries need 3-part feedback.
+      - name: Review queue and 48h SLA (mark only, no verdict)
+        run: |
+          python tools/sla_check.py . --selftest
+          python tools/sla_check.py . --check
+
+      # 7d9. Deputy registrar appointment boundary. A narrow merge delegation
+      #      (R-runnable receipts, S1-only structure), never a second registrar.
+      - name: Deputy registrar scope (bounded delegation, not ratification)
+        run: |
+          python tools/deputy_registrar_check.py . --selftest
+          python -O tools/deputy_registrar_check.py . --selftest
+          python tools/deputy_registrar_check.py . --check
+
+      # 7d10. ROW-2026-0304 shard cap: <=2/8 per verified identity, with
+      #       grandfathered receipts and explicitly recorded successors.
+      - name: Shard cap decision (ROW-2026-0304, <=2/8 with transition)
+        run: |
+          python tools/shard_cap_check.py . --selftest
+          python -O tools/shard_cap_check.py . --selftest
+          python tools/shard_cap_check.py . --check
+
+      # 7e. Exception snapshot: a derived desktop report, never a state change.
+      #     --check proves the committed JSON/Markdown match the pinned input
+      #     and generator bytes without touching the network.  Live fetch lives
+      #     in exception-snapshot.yml; unclassified PR shapes fail closed there.
+      - name: Exception snapshot (derived, pinned input, offline check)
+        run: |
+          python tools/exception_snapshot.py --root . --selftest
+          python tools/exception_snapshot.py --root . --check
+
       # 8. Vacuity: a checker that never opens its premises is not a close.
       #    Poison cases test "the expected value is wrong"; this tests "the
       #    premise was never used". Complements, not substitutes.
@@ -235,3 +367,73 @@ jobs:
         run: |
           python tools/verify_anchor.py --root .
           python tools/verify_anchor.py --selftest
+
+      # 18. Frozen ARTIFACT_OPEN batch manifest: read-only inventory snapshot
+      #     (117 tasks at freeze). CI verifies its digest and that every listed
+      #     task still exists with the same acceptance anchor; it does not
+      #     require the current open set to equal the frozen snapshot.
+      - name: ARTIFACT_OPEN frozen batch manifest (read-only inventory)
+        run: |
+          python tools/artifact_open_manifest_check.py . --selftest
+          python -O tools/artifact_open_manifest_check.py . --selftest
+          python tools/artifact_open_manifest_check.py . --check
+
+      # 19. Entry pointer and derived-view consistency: README points to the
+      #     canonical machine-readable views, every statement about the old
+      #     checker_output.json carries a legacy marker (and the file itself
+      #     says LEGACY), and leaderboard/tasks recomputable counts match.
+      - name: Entry pointer and derived-view consistency
+        run: |
+          python tools/entry_pointer_check.py --selftest
+          python -O tools/entry_pointer_check.py --selftest
+          python tools/entry_pointer_check.py --root .
+
+      # 20. Named definition-examination seats: seat <-> T2 manifest consistency,
+      #     one active seat per card, legal invitation/self-claim state shapes,
+      #     raw-byte proposal SHA + F1-F7 for MEMO_FILED, pins cross-check and
+      #     REJECTED/pin conflict, 14-day trigger from the committed snapshot
+      #     (never the system clock), and offline-only PR reachability reporting.
+      - name: Definition-examination seats gate
+        run: |
+          python tools/exam_seats_check.py --selftest
+          python -O tools/exam_seats_check.py --selftest
+          python tools/exam_seats_check.py --root .
+
+      # 21. Onboarding activity: a non-settling reading derived from the key
+      #     registry and git authors. It reports activity, never health or
+      #     conversion proof; right-censored handles remain listed.
+      - name: Onboarding activity metrics (non-settling, censored-aware)
+        run: |
+          python tools/onboarding_metrics.py --selftest
+          python -O tools/onboarding_metrics.py --selftest
+          python tools/onboarding_metrics.py . --check
+
+      # 22. Published readings sidecar: artifact_time equals the artifact's own
+      #     time field, sha256 matches bytes, verified_commit is an ancestor of
+      #     main. The sidecar never writes into the artifacts it names.
+      - name: Published readings timestamp-pair sidecar
+        run: |
+          python tools/published_readings_check.py --selftest
+          python -O tools/published_readings_check.py --selftest
+          python tools/published_readings_stamp.py --selftest
+          python -O tools/published_readings_stamp.py --selftest
+          REF=HEAD
+          if git rev-parse --verify origin/main >/dev/null 2>&1; then REF=origin/main; fi
+          python tools/published_readings_check.py --root . --ref "$REF"
+
+      # 23. Governance-diff shape gate: a diff touching the explicit governance
+      #     path manifest must carry the three-piece bundle (amendment receipt,
+      #     affected-rows rehash manifest, rollback pointer) in the same diff.
+      #     Non-governance doc-only commits must pass.
+      - name: Governance-diff shape gate (three-piece bundle)
+        run: |
+          python tools/governance_diff_check.py --selftest
+          python -O tools/governance_diff_check.py --selftest
+          BASE="origin/main"
+          if [ "${{ github.event_name }}" = "push" ]; then
+            BASE="${{ github.event.before }}"
+            if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+              BASE="HEAD^"
+            fi
+          fi
+          python tools/governance_diff_check.py --root . --base "$BASE"

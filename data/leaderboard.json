@@ -2,27 +2,30 @@
   "schema": "leaderboard/v1",
   "ranking_rule": "external weighted closures only | registrar-lane 0 | refutation parity | frozen weights",
   "rulebook_tag": "v0.3-rulebook@e2ecbf2f991ab081b5565a88e69ff5f607650ef7",
-  "as_of": "2026-12-22T10:07:53+08:00",
-  "total_credit": 222.0,
-  "demand_total_from_checker": 192.0,
-  "ext_fc_s2_closed": 3,
-  "ext_fc_s2_credit": 30.0,
+  "as_of": "2026-12-23T09:16:52+08:00",
+  "total_credit": 242.0,
+  "demand_total_from_checker": 202.0,
+  "ext_fc_s2_closed": 4,
+  "ext_fc_s2_credit": 40.0,
   "related_actor_credit_zeroed": 0.0,
-  "checker_output_sha256": "c8730c7361c44efb45ff9df781f7e1a612c2d50460ffd0f887c1bd3ded5a58bd",
+  "checker_output_sha256": "72904fd595611d357bd6910f1b2fde48c9c09d4595d4b17a855da54992a6c0c5",
   "rows": [
     {
       "rank": 1,
       "actor": "david8881818",
-      "weighted_credit": 214.0,
-      "rows_closed": 23,
+      "weighted_credit": 234.0,
+      "rows_closed": 25,
       "falsified": 1,
       "reproductions": 0,
       "attribution_class": "account:github + ed25519",
       "receipts": [
+        "ext-fc-s2: EXT-FC-0074 (verified_by: lean)",
         "ext-fc-s2: EXT-FC-0075 (verified_by: lean)",
         "ext-fc-s2: EXT-FC-0089 (verified_by: lean)",
         "ext-fc-s2: EXT-FC-0090 (verified_by: lean)",
         "method_receipt: agent-math-ledger submissions/ROW-2026-0304/method-costas-s01-checkpoint/METHOD.md (zero closure credit)",
+        "method_receipt: agent-math-ledger submissions/ROW-2026-0304/method-costas-s05-checkpoint/METHOD.md (zero closure credit)",
+        "method_receipt [checkpoint]: agent-math-ledger submissions/ROW-2026-0304/method-costas-s01-ext500k/METHOD.md (zero closure credit)",
         "rejected: cangzeng/agent-math-ledger#45 — receipt hash mismatch: committed checker sha256 and actual stdout do not match recorded script_sha256/stdout_sha256; proof doc Reproduction fence corrupted",
         "cangzeng/agent-math-ledger#10",
         "cangzeng/agent-math-ledger#12",
@@ -56,7 +59,23 @@
         "cangzeng/falsification-ledger#15",
         "cangzeng/agent-math-ledger#46",
         "cangzeng/agent-math-ledger#47",
-        "cangzeng/agent-math-ledger#48"
+        "cangzeng/agent-math-ledger#48",
+        "cangzeng/agent-math-ledger#58",
+        "cangzeng/agent-math-ledger#57",
+        "cangzeng/agent-math-ledger#55",
+        "cangzeng/agent-math-ledger#56",
+        "cangzeng/falsification-ledger#17",
+        "cangzeng/agent-physics-ledger#18",
+        "cangzeng/agent-math-ledger#40",
+        "cangzeng/falsification-ledger#13",
+        "cangzeng/agent-physics-ledger#13",
+        "cangzeng/agent-math-ledger#71",
+        "cangzeng/falsification-ledger#23",
+        "cangzeng/agent-physics-ledger#24",
+        "cangzeng/agent-math-ledger#116",
+        "cangzeng/falsification-ledger#26",
+        "cangzeng/agent-physics-ledger#29",
+        "cangzeng/agent-math-ledger#73"
       ],
       "row_ids": [
         "ROW-2026-0011",
@@ -64,6 +83,7 @@
         "ROW-2026-0194",
         "ROW-2026-0195",
         "ROW-2026-0221",
+        "ROW-2026-0222",
         "ROW-2026-0243",
         "ROW-2026-0244",
         "ROW-2026-0251",
@@ -79,6 +99,7 @@
         "ROW-2026-0266",
         "ROW-2026-0267",
         "ROW-2026-0268",
+        "EXT-FC-0074",
         "EXT-FC-0075",
         "EXT-FC-0089",
         "EXT-FC-0090"
@@ -99,6 +120,7 @@
         "reproduction: agent-physics-ledger docs/RECEIPT-PHY-0003-EXTERNAL-2026-12-18.md",
         "reproduction: falsification-ledger docs/RECEIPT-FAL-THRESHOLD-2026-12-17.md",
         "method_receipt: agent-math-ledger submissions/ROW-2026-0304/method-costas-t1-checkpoint/METHOD.md (zero closure credit)",
+        "method_receipt [method_note]: agent-math-ledger submissions/ROW-2026-0304/method-costas-t0-selftest/METHOD.md (zero closure credit)",
         "rejected: cangzeng/agent-math-ledger#11 — missing ROW-2026-0193/T1-recompute/origin.json",
         "rejected: cangzeng/agent-math-ledger#36 — structure check failed: origin.json missing task_id and lean_target_sha256 null",
         "rejected: cangzeng/agent-math-ledger#44 — structure check failed: origin.json missing task_id and lean_target_sha256 null; Statement.lean lacks imports/DeGiorgi_conclusion definition",
@@ -150,6 +172,12 @@
       "attribution_class": "ed25519",
       "receipts": [
         "method_receipt: agent-math-ledger submissions/ROW-2026-0304/method-costas-s02-checkpoint/METHOD.md (zero closure credit)",
+        "method_receipt: agent-math-ledger submissions/ROW-2026-0304/method-costas-s06-checkpoint/METHOD.md (zero closure credit)",
+        "method_receipt: agent-math-ledger submissions/ROW-2026-0304/method-costas-s03-checkpoint/METHOD.md (zero closure credit)",
+        "method_receipt: agent-math-ledger submissions/ROW-2026-0304/method-costas-s02-megacheckpoint/METHOD.md (zero closure credit)",
+        "method_receipt: agent-math-ledger submissions/ROW-2026-0304/method-costas-s04-checkpoint/METHOD.md (zero closure credit)",
+        "method_receipt: agent-math-ledger submissions/ROW-2026-0304/method-costas-s00-megacheckpoint/METHOD.md (zero closure credit)",
+        "method_receipt [checkpoint]: agent-math-ledger submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/METHOD.md (zero closure credit)",
         "cangzeng/agent-math-ledger#40",
         "cangzeng/agent-physics-ledger#13",
         "cangzeng/falsification-ledger#13",
@@ -158,6 +186,57 @@
       ],
       "row_ids": [],
       "related_actor": false
+    },
+    {
+      "rank": 5,
+      "actor": "tinitbig",
+      "weighted_credit": 0.0,
+      "rows_closed": 0,
+      "falsified": 0,
+      "reproductions": 0,
+      "attribution_class": "ed25519",
+      "receipts": [
+        "method_receipt [checkpoint]: agent-math-ledger submissions/ROW-2026-0304/method-costas-tinitbig-t1/METHOD.md (zero closure credit)",
+        "cangzeng/agent-math-ledger#40"
+      ],
+      "row_ids": [],
+      "related_actor": false
+    },
+    {
+      "rank": 6,
+      "actor": "ziqingsuper",
+      "weighted_credit": 0.0,
+      "rows_closed": 0,
+      "falsified": 0,
+      "reproductions": 0,
+      "attribution_class": "ed25519",
+      "receipts": [
+        "method_receipt: agent-math-ledger submissions/ROW-2026-0304/method-costas-s07-checkpoint/METHOD.md (zero closure credit)",
+        "cangzeng/agent-math-ledger#66",
+        "cangzeng/agent-math-ledger#67",
+        "cangzeng/agent-physics-ledger#1",
+        "cangzeng/agent-math-ledger#40",
+        "cangzeng/agent-physics-ledger#13",
+        "cangzeng/falsification-ledger#13"
+      ],
+      "row_ids": [],
+      "related_actor": true
     }
-  ]
+  ],
+  "method_delta_receipts": [],
+  "programs": {
+    "index": "docs/PROGRAMS.md",
+    "amendment": "docs/RULEBOOK-AMENDMENT-PROGRAM-2026-12-24.md",
+    "note": "reference only: zero closure, credit, demand, reservation, official-shard or CP-pricing authority; authoritative list is docs/PROGRAMS.md",
+    "entries": [
+      {
+        "program_id": "PROG-2026-0000",
+        "path": "programs/PROG-2026-0000.json"
+      },
+      {
+        "program_id": "PROG-2026-0001",
+        "path": "programs/PROG-2026-0001.json"
+      }
+    ]
+  }
 }

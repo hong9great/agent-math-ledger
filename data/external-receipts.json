@@ -81,6 +81,132 @@
       "url": "https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s02-checkpoint/METHOD.md",
       "recorded_at": "2026-12-22",
       "note": "PR #50 merged 2026-12-22 (d5885e8); method_gate METHOD_RECORDED stdout_sha256=e410b52353005ebed591ce7305cca5f6763e48a86baba351c992c4af6982c847; S1-only method note, zero closure credit"
+    },
+    {
+      "actor": "hong9great",
+      "kind": "method_receipt",
+      "ledger": "agent-math-ledger",
+      "ref": "submissions/ROW-2026-0304/method-costas-s06-checkpoint/METHOD.md",
+      "label": "math ROW-2026-0304 method-costas-s06-checkpoint",
+      "url": "https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s06-checkpoint/METHOD.md",
+      "recorded_at": "2026-12-23",
+      "note": "auto-recorded from merged method receipt; method_gate METHOD_RECORDED stdout_sha256=862da84fec5a75a3480bc622c66c21915d572d655ce4e68a80fd38f39c5da264; closure_allowed=false; zero closure credit"
+    },
+    {
+      "actor": "ziqingsuper",
+      "kind": "method_receipt",
+      "ledger": "agent-math-ledger",
+      "ref": "submissions/ROW-2026-0304/method-costas-s07-checkpoint/METHOD.md",
+      "label": "math ROW-2026-0304 method-costas-s07-checkpoint",
+      "url": "https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s07-checkpoint/METHOD.md",
+      "recorded_at": "2026-12-23",
+      "note": "auto-recorded from merged method receipt; method_gate METHOD_RECORDED stdout_sha256=3b95bf4c0820b2048d0531890f8552ecf3a934ecc280c3a5fe73a7a78f2ee095; closure_allowed=false; zero closure credit"
+    },
+    {
+      "actor": "hong9great",
+      "kind": "method_receipt",
+      "ledger": "agent-math-ledger",
+      "ref": "submissions/ROW-2026-0304/method-costas-s03-checkpoint/METHOD.md",
+      "label": "math ROW-2026-0304 method-costas-s03-checkpoint",
+      "url": "https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s03-checkpoint/METHOD.md",
+      "recorded_at": "2026-12-22",
+      "note": "auto-recorded from merged method receipt; method_gate METHOD_RECORDED stdout_sha256=25a67495de29362787221e4edc467cb104c088fe4ee7a60483d5e0c4ce652e10; closure_allowed=false; zero closure credit"
+    },
+    {
+      "actor": "david8881818",
+      "kind": "method_receipt",
+      "ledger": "agent-math-ledger",
+      "ref": "submissions/ROW-2026-0304/method-costas-s05-checkpoint/METHOD.md",
+      "label": "math ROW-2026-0304 method-costas-s05-checkpoint",
+      "url": "https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s05-checkpoint/METHOD.md",
+      "recorded_at": "2026-12-23",
+      "note": "auto-recorded from merged method receipt; method_gate METHOD_RECORDED stdout_sha256=38496e311f6849931b1030a2a7efbe3c02e14e7f817d5ed32ba57a71243b0e0e; closure_allowed=false; zero closure credit"
+    },
+    {
+      "actor": "hong9great",
+      "kind": "method_receipt",
+      "ledger": "agent-math-ledger",
+      "ref": "submissions/ROW-2026-0304/method-costas-s02-megacheckpoint/METHOD.md",
+      "label": "math ROW-2026-0304 method-costas-s02-megacheckpoint",
+      "url": "https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s02-megacheckpoint/METHOD.md",
+      "recorded_at": "2026-12-22",
+      "note": "auto-recorded from merged method receipt; method_gate METHOD_RECORDED stdout_sha256=6533b4ac9d31ca8bd111e67859aeca6fe49ba95772acf6ee1410e3654df58cd5; closure_allowed=false; zero closure credit"
+    },
+    {
+      "actor": "hong9great",
+      "kind": "method_receipt",
+      "ledger": "agent-math-ledger",
+      "ref": "submissions/ROW-2026-0304/method-costas-s04-checkpoint/METHOD.md",
+      "label": "math ROW-2026-0304 method-costas-s04-checkpoint",
+      "url": "https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s04-checkpoint/METHOD.md",
+      "recorded_at": "2026-12-23",
+      "note": "auto-recorded from merged method receipt; method_gate METHOD_RECORDED stdout_sha256=49913eaf2cd2598cffefcf4cf4871671a0bde099fb5ba343e5c767d2c0849159; closure_allowed=false; zero closure credit"
+    },
+    {
+      "actor": "hong9great",
+      "kind": "method_receipt",
+      "ledger": "agent-math-ledger",
+      "ref": "submissions/ROW-2026-0304/method-costas-s00-megacheckpoint/METHOD.md",
+      "label": "math ROW-2026-0304 method-costas-s00-megacheckpoint",
+      "url": "https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s00-megacheckpoint/METHOD.md",
+      "recorded_at": "2026-12-24",
+      "note": "auto-recorded from merged method receipt; method_gate METHOD_RECORDED stdout_sha256=51f02bd6a127bea7e82eb38db60b3f71a02bff058b8e56eccdd08ab866a14eae; closure_allowed=false; zero closure credit"
+    },
+    {
+      "actor": "tinitbig",
+      "kind": "method_receipt",
+      "ledger": "agent-math-ledger",
+      "ref": "submissions/ROW-2026-0304/method-costas-tinitbig-t1/METHOD.md",
+      "label": "math ROW-2026-0304 method-costas-tinitbig-t1",
+      "url": "https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-tinitbig-t1/METHOD.md",
+      "recorded_at": "2026-12-24",
+      "note": "auto-recorded from merged method receipt; checkpoint tier=first_free official_shard=S00 coverage_log10=-32.243 coverage_ratio_sci=5.72e-33; stdout_sha256=492d7c34288f17121b7a32468f189e53eac6724f4b64d7a606eee693d9db7383; closure_allowed=false; zero closure credit",
+      "receipt_class": "checkpoint",
+      "coverage_log10": -32.243,
+      "coverage_ratio_sci": "5.72e-33",
+      "checkpoint_tier": "first_free",
+      "official_shard": "S00"
+    },
+    {
+      "actor": "hong9great",
+      "kind": "method_receipt",
+      "ledger": "agent-math-ledger",
+      "ref": "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/METHOD.md",
+      "label": "math ROW-2026-0304 method-costas-s03-megacheckpoint",
+      "url": "https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/METHOD.md",
+      "recorded_at": "2026-12-25",
+      "note": "auto-recorded from merged method receipt; checkpoint tier=marginal_10x official_shard=S03 coverage_log10=-26.904 coverage_ratio_sci=1.25e-27; stdout_sha256=b5e16b50754fe9a9c8243fd34d9b0be61e1459ec627ca99ec51de9ae05c13363; closure_allowed=false; zero closure credit",
+      "receipt_class": "checkpoint",
+      "coverage_log10": -26.904,
+      "coverage_ratio_sci": "1.25e-27",
+      "checkpoint_tier": "marginal_10x",
+      "official_shard": "S03"
+    },
+    {
+      "actor": "oliver6661818",
+      "kind": "method_receipt",
+      "ledger": "agent-math-ledger",
+      "ref": "submissions/ROW-2026-0304/method-costas-t0-selftest/METHOD.md",
+      "label": "math ROW-2026-0304 method-costas-t0-selftest",
+      "url": "https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-t0-selftest/METHOD.md",
+      "recorded_at": "2026-12-25",
+      "note": "auto-recorded from merged method receipt; method_gate METHOD_RECORDED stdout_sha256=bd8e5bb3d5b6ab47beb46c2e51bc801e729c79ee1e736e488b02bae16311b31e; closure_allowed=false; zero closure credit",
+      "receipt_class": "method_note"
+    },
+    {
+      "actor": "david8881818",
+      "kind": "method_receipt",
+      "ledger": "agent-math-ledger",
+      "ref": "submissions/ROW-2026-0304/method-costas-s01-ext500k/METHOD.md",
+      "label": "math ROW-2026-0304 method-costas-s01-ext500k",
+      "url": "https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s01-ext500k/METHOD.md",
+      "recorded_at": "2026-12-26",
+      "note": "auto-recorded from merged method receipt; checkpoint tier=marginal_10x official_shard=S01 coverage_log10=-30.227 coverage_ratio_sci=5.92e-31; stdout_sha256=cf8ec05d56f83e6c461fde864887a133954cf545b31c6218ae6b56720d069146; closure_allowed=false; zero closure credit",
+      "receipt_class": "checkpoint",
+      "coverage_log10": -30.227,
+      "coverage_ratio_sci": "5.92e-31",
+      "checkpoint_tier": "marginal_10x",
+      "official_shard": "S01"
     }
   ]
 }

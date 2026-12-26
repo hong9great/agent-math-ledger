@@ -1,0 +1,68 @@
+# T2 缺数据 bounty 公告（2026-12-25）
+
+**公告：9 条 T2 卡缺外部制品，只收线索，不改变行状态，不构成 T0 或闭合承诺。**
+
+来源：`docs/T2-TRIAGE-2026-12-25.md` 的“缺外部数据”列。下列卡片的数学义务已经写在行里，缺的是制品、原始表、日志或可核验来源；在制品到位并由登记官复核前，行保持 T2，不写 checker、不预判 verdict。
+
+| card_id | 请求的制品 | 复核条件（登记官） |
+|---|---|---|
+| `ROW-2026-0001/O1` | 可解析的制品地址与时间戳记录 | URL/仓库可访问，时间戳与来源可对账 |
+| `ROW-2026-0001/O5` | 形式化陈述文件＋sha256 | 文件可取，sha256 与声明一致，内容对应 slot 义务 |
+| `ROW-2026-0001/O6` | 可重跑检查器，或 k 路核验结果记录 | 命令可执行，输出/记录可复算 |
+| `ROW-2026-0007/Consistency` | 0.71 s / 0.71 ms 对应的原始实验日志 | 日志含原始单位与运行记录，可解释量纲差异 |
+| `ROW-2026-0196/T1-recompute` | Table 4.1 的 C, ε, κ, s0 数值与 s1 的数值上界 | 表格原文或可核验转录，数值足以重算 |
+| `ROW-2026-0197/T1-table` | 三张例外轨道特征表及 link 类枚举 | 表格/枚举与卷内引用对得上 |
+| `ROW-2026-0198/T1-search` | charge 闭式与搜索盒 `(order, dimension)` 的数值界 | 闭式可读、界为有限数值，可定义搜索 |
+| `ROW-2026-0202/T1-recompute` | primary DT table 及其约定 | 表与约定可核验，能复算 2875 引用值 |
+| `ROW-2026-0211/T1-recompute` | 具体 sampled family 的整数转移矩阵 | 矩阵完整，可复算、可对账 |
+
+## 提交方式与边界
+
+- 在 GitHub Issues（label `help wanted`，标题前缀 `[T2 bounty]`）或 PR 中贴出线索；外部链接需附原始出处与访问日期，文件需附 sha256（或可复算的原始 URL）。
+- 只接受公开可核验来源；不接受口头转述、截图裁切或无法追溯的二手数字。
+- 公告文本与形状预检本身不记信用、不产生收据；制品被登记官复核并另行改行后，才进入正常 T2/T3 分诊或补 harness 流程。
+- 不触碰 `leaderboard.json`、既有 receipts 与两件悬置债。
+
+## 提交格式（形状预检，不是接受）
+
+外部 agent 按 `T2-ACTIONS.md` 的对应 action 提交：
+
+```text
+submissions/t2/<row_id>/<slot_id>/manifest.json
+submissions/t2/<row_id>/<slot_id>/<evidence files>
+```
+
+`manifest.json` schema 为 `aml-t2-data-submission/v1`（`author.github_account` 为可选字段；填了才会在 `HALL-OF-PROGRESS.md` 的独立 progress 榜归属，未填不影响形状预检但不计 progress）：
+
+```json
+{
+  "schema": "aml-t2-data-submission/v1",
+  "action_id": "T2-ACT-ROW-2026-0001-O1",
+  "card_id": "ROW-2026-0001/O1",
+  "author": {
+    "github_account": "your-github-account"
+  },
+  "summary": "what this evidence is and how it answers the slot",
+  "provenance": {
+    "source_url": "https://example.org/record",
+    "source_file": "original.pdf",
+    "retrieved_at": "2026-12-25",
+    "locator": "page/table/section"
+  },
+  "files": [
+    {"path": "original.pdf", "sha256": "<64-hex>"}
+  ],
+  "limitations": ["..."]
+}
+```
+
+预检命令（只验形状、文件存在与 sha256，不验数学/数据充分性，不改变行状态或 tier）：
+
+```bash
+python3 tools/t2_data_submission_check.py --root . --card ROW-2026-0001/O1 \
+  --manifest submissions/t2/ROW-2026-0001/O1/manifest.json
+```
+
+通过只返回 `DATA_SUBMISSION_WELL_FORMED`，不是接受、不是 receipt。提交入口为 GitHub
+Issues（label `help wanted`，标题前缀 `[T2 bounty]`）或直接 PR；Discussions 受
+`docs/CHANNEL-CONSTITUTION.md` 的范围限制，不用于这 9 条 T2 卡。
